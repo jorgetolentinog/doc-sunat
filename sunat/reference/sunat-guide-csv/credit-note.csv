@@ -1,0 +1,118 @@
+xpath,cardinalidad,requerido,formato,valor,aplicabilidad,fuente,nota
+ext:UBLExtensions,0..1,M,,,general,tabla|normas,Contenedor de extensiones usado para la firma digital
+ext:UBLExtensions/ext:UBLExtension,1..n,M,,,general,tabla|normas,
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent,1,M,,,general,tabla|normas,
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature,,M,,,general,tabla|normas|ejemplo,La tabla no consigna cardinalidad UBL para ds:Signature
+cbc:UBLVersionID,0..1,M,,2.1,general,tabla|normas,
+cbc:CustomizationID,0..1,M,,2.0,general,tabla|normas,
+cbc:ID,1,M,F###-NNNNNNNN,,general,tabla|normas,En normas la serie inicia con F si modifica factura y con B si modifica boleta
+cbc:IssueDate,1,M,yyyy-mm-dd,,general,tabla|normas,
+cbc:IssueTime,0..1,O,hh-mm-ss.0z,,general,tabla|ejemplo,
+cbc:Note,0..n,C,an..100,,general,tabla|normas,Usado para leyendas; la guía desarrolla la leyenda del código interno del software
+cbc:Note/@languageLocaleID,0..1,C,,Catálogo 52,general,tabla|normas|ejemplo,Para la leyenda descrita en normas se usa el código 3000; la tabla muestra la referencia al catálogo
+cbc:DocumentCurrencyCode,0..1,M,an3,Catálogo 02,general,tabla|normas,Debe ser igual a la moneda del comprobante modificado
+cac:DiscrepancyResponse,0..n,M,,,general,tabla|normas,Motivo de la nota de crédito
+cac:DiscrepancyResponse/cbc:ReferenceID,1,M,NNNN-NNNNNNNN|F###-NNNNNNNN,,general,tabla|normas,Identifica el comprobante afectado
+cac:DiscrepancyResponse/cbc:ResponseCode,0..1,M,n2,Catálogo 09,general,tabla|normas,"Motivos 01 a 09; 04 y 05 no aplican a boletas, y 08 corresponde a bonificación"
+cac:DiscrepancyResponse/cbc:Description,0..n,M,an..250,,general,tabla|normas,El sustento debe ser acorde con el tipo de nota emitida
+cac:BillingReference/cac:InvoiceDocumentReference,0..1,M,,,general,normas|ejemplo,La tabla usa CreditNoteDocumentReference pero normas y ejemplo usan InvoiceDocumentReference
+cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID,1,M,NNNN-NNNNNNNN|F###-NNNNNNNN,,general,normas|ejemplo,La tabla ubica este dato bajo CreditNoteDocumentReference
+cac:BillingReference/cac:InvoiceDocumentReference/cbc:DocumentTypeCode,0..1,M,n2,Catálogo 01,general,tabla|normas|ejemplo,Normas: por defecto 01 factura 03 boleta 12 ticket
+cac:DespatchDocumentReference,0..n,C,,,general,tabla|normas,Referencia a guía de remisión asociada
+cac:DespatchDocumentReference/cbc:ID,1,M,NNNN-NNNNNNNN|G###-NNNNNNNN|R###-NNNNNNNN,,general,tabla|normas,
+cac:DespatchDocumentReference/cbc:DocumentTypeCode,0..1,M,n2,Catálogo 01,general,tabla|normas,
+cac:AdditionalDocumentReference,0..n,C,,,general,tabla|normas,Referencia a otros documentos relacionados
+cac:AdditionalDocumentReference/cbc:ID,1,M,an..30,,general,tabla|normas,"Si la nota corrige error en RUC y ya existe la factura correcta, aquí se informa su serie y número"
+cac:AdditionalDocumentReference/cbc:DocumentTypeCode,0..1,M,n2,Catálogo 12,general,tabla|normas,"Para corregir error en RUC, normas indican usar valor 01 del catálogo 12"
+cac:Signature,,M,,,general,normas|ejemplo,Contenedor UBL de firma
+cac:Signature/cbc:ID,,M,,,general,normas|ejemplo,Identificador de la firma
+cac:Signature/cac:SignatoryParty,,M,,,general,normas|ejemplo,Parte firmante vinculada al emisor
+cac:Signature/cac:SignatoryParty/cac:PartyIdentification/cbc:ID,,M,n11,,general,normas|ejemplo,RUC de la parte firmante
+cac:Signature/cac:SignatoryParty/cac:PartyName/cbc:Name,,M,,,general,normas|ejemplo,Nombre o razón social de la parte firmante
+cac:Signature/cac:DigitalSignatureAttachment,,M,,,general,normas|ejemplo,
+cac:Signature/cac:DigitalSignatureAttachment/cac:ExternalReference,,M,,,general,normas|ejemplo,
+cac:Signature/cac:DigitalSignatureAttachment/cac:ExternalReference/cbc:URI,,M,,,general,normas|ejemplo,Referencia interna a la firma declarada en ext:UBLExtensions
+cac:AccountingSupplierParty/cac:Party/cac:PartyName/cbc:Name,,,,,general,ejemplo,Nombre comercial; aparece solo en el ejemplo XML completo
+cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:RegistrationName,0..1,M,an..100,,general,tabla|normas,
+cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID,0..1,M,n11,,general,tabla|normas,
+cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID/@schemeID,0..1,M,an1,6,general,tabla|normas,
+cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID/@schemeName,0..1,M,,SUNAT:Identificador de Documento de Identidad,general,tabla|normas,
+cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID/@schemeAgencyName,0..1,M,,PE:SUNAT,general,tabla|normas,
+cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID/@schemeURI,0..1,M,,urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo06,general,tabla|normas,
+cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:ID,,,,-,general,ejemplo,Elemento presente solo en el ejemplo XML completo
+cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:RegistrationAddress/cbc:AddressTypeCode,0..1,O,n4,,general,tabla|normas,"Si es domicilio fiscal o no puede determinarse el lugar de la venta, informar 0000"
+cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:RegistrationName,0..1,M,an..100,,general,tabla|normas,
+cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID,0..1,M,n11,,general,tabla|normas,Normas remiten al catálogo 06 para el tipo de documento del adquirente
+cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID/@schemeID,0..1,M,an1,Catálogo 06,general,tabla|normas,"Normas muestran valores 0 1 4 6 y 7"
+cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID/@schemeName,0..1,M,,SUNAT:Identificador de Documento de Identidad,general,tabla|normas,
+cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID/@schemeAgencyName,0..1,M,,PE:SUNAT,general,tabla|normas,
+cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID/@schemeURI,0..1,M,,urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo06,general,tabla|normas,
+cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme/cbc:ID,,,,-,general,ejemplo,Elemento presente solo en el ejemplo XML completo
+cac:TaxTotal,0..n,M,,,general,tabla|normas,Representa el total o subtotal de un tributo informado
+cac:TaxTotal/cbc:TaxAmount,1,M,"n(12,2)",,general,tabla|normas,Normas lo usan para total de impuestos y también para IGV ISC u otros tributos
+cac:TaxTotal/cbc:TaxAmount/@currencyID,1,M,an3,Catálogo 02,general,tabla|normas|ejemplo,
+cac:TaxTotal/cac:TaxSubtotal,0..n,C,,,gravada|inafecta|exonerada|isc|otros_tributos,tabla|normas,Se usa según el tipo de operación o tributo informado
+cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount,,C,,,gravada|inafecta|exonerada|isc|otros_tributos,normas|ejemplo,Base imponible o importe base del subtotal tributario
+cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount/@currencyID,,M,an3,Catálogo 02,gravada|inafecta|exonerada|isc|otros_tributos,normas|ejemplo,Obligatorio cuando se informa TaxableAmount
+cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount,1,M,"n(12,2)",,gravada|inafecta|exonerada|isc|otros_tributos,tabla|normas,
+cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/@currencyID,1,M,an3,Catálogo 02,gravada|inafecta|exonerada|isc|otros_tributos,tabla|normas|ejemplo,
+cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID,,C,,Catálogo 05,gravada|inafecta|exonerada,normas|ejemplo,"Normas muestran S para gravada, O para inafecta y E para exonerada"
+cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID,0..1,M,an4,Catálogo 05,general,tabla|normas,"Normas desarrollan 1000 IGV, 2000 ISC, 9997 EXONERADO, 9998 INAFECTO y 9999 OTROS"
+cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID/@schemeID,,,,"UN/ECE 5153",general,ejemplo,Atributo visible solo en el ejemplo XML completo
+cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID/@schemeAgencyID,,,,"6",general,ejemplo,Atributo visible solo en el ejemplo XML completo
+cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:Name,0..1,M,an..6,Catálogo 05,general,tabla|normas,
+cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode,0..1,M,an3,Catálogo 05,general,tabla|normas,"Normas usan VAT para IGV, FRE para inafecta y exonerada, EXC para ISC y OTH para otros tributos"
+cac:LegalMonetaryTotal,1,M,,,general,tabla,
+cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount,0..1,O,"n(12,2)",,general,tabla|normas,Total de descuentos
+cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount/@currencyID,1,M,an3,Catálogo 02,general,tabla|normas|ejemplo,Obligatorio cuando se informa el monto
+cac:LegalMonetaryTotal/cbc:ChargeTotalAmount,0..1,O,"n(12,2)",,general,tabla,Monto total de otros cargos del comprobante
+cac:LegalMonetaryTotal/cbc:ChargeTotalAmount/@currencyID,1,M,an3,Catálogo 02,general,tabla,Obligatorio cuando se informa el monto
+cac:LegalMonetaryTotal/cbc:PrepaidAmount,0..1,O,"n(15,2)",,general,tabla|ejemplo,Monto total de anticipos
+cac:LegalMonetaryTotal/cbc:PrepaidAmount/@currencyID,1,M,an3,Catálogo 02,general,tabla|ejemplo,Obligatorio cuando se informa el monto
+cac:LegalMonetaryTotal/cbc:PayableAmount,1,M,"n(12,2)",,general,tabla|normas,Importe total del ajuste
+cac:LegalMonetaryTotal/cbc:PayableAmount/@currencyID,1,M,an3,Catálogo 02,general,tabla|normas|ejemplo,
+cac:CreditNoteLine,1..n,M,,,general,tabla,
+cac:CreditNoteLine/cbc:ID,1,M,n..3,,general,tabla|normas,
+cac:CreditNoteLine/cbc:CreditedQuantity,0..1,O,"n(12,10)",,general,tabla|normas,En servicios se debe consignar 1
+cac:CreditNoteLine/cbc:CreditedQuantity/@unitCode,0..1,O,an..3,Catálogo 03,general,tabla|normas,
+cac:CreditNoteLine/cbc:CreditedQuantity/@unitCodeListID,0..1,O,,UN/ECE rec 20,general,tabla|normas,
+cac:CreditNoteLine/cbc:CreditedQuantity/@unitCodeListAgencyName,0..1,O,,United Nations Economic Commission for Europe,general,tabla|normas,
+cac:CreditNoteLine/cbc:LineExtensionAmount,1,M,"n(12,2)",,general,tabla|normas,Valor de venta del ítem sin tributos
+cac:CreditNoteLine/cbc:LineExtensionAmount/@currencyID,1,M,an3,Catálogo 02,general,tabla|normas,
+cac:CreditNoteLine/cac:PricingReference/cac:AlternativeConditionPrice,0..n,C,,,general|gratuita,tabla|normas,Usado para precio unitario facturado o valor referencial en operaciones no onerosas
+cac:CreditNoteLine/cac:PricingReference/cac:AlternativeConditionPrice/cbc:PriceAmount,1,M,"n(12,10)",,general|gratuita,tabla|normas,
+cac:CreditNoteLine/cac:PricingReference/cac:AlternativeConditionPrice/cbc:PriceAmount/@currencyID,1,M,an3,Catálogo 02,general|gratuita,tabla|normas|ejemplo,
+cac:CreditNoteLine/cac:PricingReference/cac:AlternativeConditionPrice/cbc:PriceTypeCode,0..1,M,an2,Catálogo 16,general|gratuita,tabla|normas,"01 precio unitario; 02 valor referencial unitario en operaciones no onerosas"
+cac:CreditNoteLine/cac:TaxTotal,0..n,M,,,general,tabla|normas,Tributos del ítem
+cac:CreditNoteLine/cac:TaxTotal/cbc:TaxAmount,1,M,"n(12,2)",,general,tabla|normas,
+cac:CreditNoteLine/cac:TaxTotal/cbc:TaxAmount/@currencyID,1,M,an3,Catálogo 02,general,tabla|normas,
+cac:CreditNoteLine/cac:TaxTotal/cac:TaxSubtotal,0..n,M,,,general|isc,tabla|normas,
+cac:CreditNoteLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount,,C,,,general|isc,normas|ejemplo,Base imponible del tributo del ítem
+cac:CreditNoteLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount/@currencyID,,M,an3,Catálogo 02,general|isc,normas|ejemplo,Obligatorio cuando se informa TaxableAmount
+cac:CreditNoteLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount,1,M,"n(12,2)",,general|isc,tabla|normas,
+cac:CreditNoteLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/@currencyID,1,M,an3,Catálogo 02,general|isc,tabla|normas,
+cac:CreditNoteLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode,0..1,C,an2,Catálogo 07,general,tabla|normas,Aplica cuando el ajuste está gravado exonerado o inafecto al IGV
+cac:CreditNoteLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TierRange,0..1,C,an2,Catálogo 08,isc,tabla|normas,Aplica cuando el ítem está afecto al ISC
+cac:CreditNoteLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID,0..1,M,an4,Catálogo 05,general|isc,tabla|normas,"Usar 1000 IGV o 2000 ISC según corresponda"
+cac:CreditNoteLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:Name,0..1,M,an..6,Catálogo 05,general|isc,tabla|normas,
+cac:CreditNoteLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode,0..1,M,an3,Catálogo 05,general|isc,tabla|normas,
+cac:CreditNoteLine/cac:Item,1,M,,,general,tabla,
+cac:CreditNoteLine/cac:Item/cbc:Description,0..n,C,an..250,,general,tabla|normas,No obligatorio cuando el tipo de nota de crédito es 02
+cac:CreditNoteLine/cac:Item/cac:SellersItemIdentification,0..1,C,,,general,tabla,Contenedor del código interno del producto
+cac:CreditNoteLine/cac:Item/cac:SellersItemIdentification/cbc:ID,1,C,an..30,,general,tabla|normas,Si el emisor opta por usar este código en reemplazo de la descripción su uso pasa a ser obligatorio
+cac:CreditNoteLine/cac:Item/cac:CommodityClassification,0..1,C,,,general,normas|ejemplo,La tabla usa por error el nodo CreditLine en lugar de CreditNoteLine
+cac:CreditNoteLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode,1,C,n8,,general,tabla|normas|ejemplo,Código SUNAT UNSPSC
+cac:CreditNoteLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listID,0..1,C,,UNSPSC,general,tabla|normas|ejemplo,
+cac:CreditNoteLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listAgencyName,0..1,C,,GS1 US,general,tabla|normas|ejemplo,
+cac:CreditNoteLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listName,0..1,C,,Item Classification,general,tabla|normas|ejemplo,"En normas aparece con separación tipográfica como Item Classifi cation"
+cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty,0..n,C,,,general,tabla,La tabla usa por error el nodo CreditLine en lugar de CreditNoteLine
+cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty/cbc:Name,1,M,an..100,,general,tabla,
+cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty/cbc:NameCode,0..1,O,,8000|8001,general,tabla,Catálogo 55
+cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty/cbc:NameCode/@listName,0..1,O,,SUNAT:Identificador de la propiedad del ítem,general,tabla,
+cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty/cbc:NameCode/@listAgencyName,0..1,O,,PE:SUNAT,general,tabla,
+cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty/cbc:Value,0..1,O,an..100,,general,tabla,
+cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty/cac:UsabilityPeriod,0..1,O,,,general,tabla,
+cac:CreditNoteLine/cac:Item/cac:AdditionalItemProperty/cac:UsabilityPeriod/cbc:StartDate,0..1,O,yyyy-mm-dd,,general,tabla,
+cac:CreditNoteLine/cac:Price,0..1,M,,,general,tabla|normas,
+cac:CreditNoteLine/cac:Price/cbc:PriceAmount,1,M,"n(12,10)",,general,tabla|normas,Valor unitario del ítem sin tributos
+cac:CreditNoteLine/cac:Price/cbc:PriceAmount/@currencyID,1,M,an3,Catálogo 02,general,tabla|normas|ejemplo,

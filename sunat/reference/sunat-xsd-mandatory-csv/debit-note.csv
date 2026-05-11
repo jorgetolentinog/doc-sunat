@@ -1,0 +1,13 @@
+nombre del elemento,ruta dentro del XML,namespace,tipo,minOccurs,maxOccurs,documentación,restricciones
+DebitNote,/DebitNote,urn:oasis:names:specification:ubl:schema:xsd:DebitNote-2,DebitNoteType,1,1,This element MUST be conveyed as the root element in any instance document based on this Schema expression,
+cbc:ID,/DebitNote/cbc:ID,urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2,IDType,1,1,"An identifier for this document, assigned by the sender.",
+cbc:IssueDate,/DebitNote/cbc:IssueDate,urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2,IssueDateType,1,1,"The date, assigned by the sender, on which this document was issued.",
+cac:AccountingSupplierParty,/DebitNote/cac:AccountingSupplierParty,urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2,cac:SupplierPartyType,1,1,The accounting supplier party.,
+cac:AccountingCustomerParty,/DebitNote/cac:AccountingCustomerParty,urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2,cac:CustomerPartyType,1,1,The accounting customer party.,
+cac:RequestedMonetaryTotal,/DebitNote/cac:RequestedMonetaryTotal,urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2,cac:MonetaryTotalType,1,1,"The total amount payable on the Debit Note, including allowances, charges, and taxes.",
+cbc:PayableAmount,/DebitNote/cac:RequestedMonetaryTotal/cbc:PayableAmount,urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2,PayableAmountType,1,1,The amount of the monetary total to be paid.,
+@currencyID,/DebitNote/cac:RequestedMonetaryTotal/cbc:PayableAmount/@currencyID,urn:oasis:names:specification:ubl:schema:xsd:UnqualifiedDataTypes-2,xs:normalizedString,1,1,The currency of the amount.,
+cac:DebitNoteLine,/DebitNote/cac:DebitNoteLine,urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2,cac:DebitNoteLineType,1,,A Debit Note line.,
+cbc:ID,/DebitNote/cac:DebitNoteLine/cbc:ID,urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2,IDType,1,1,An identifier for this debit note line.,
+cbc:LineExtensionAmount,/DebitNote/cac:DebitNoteLine/cbc:LineExtensionAmount,urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2,LineExtensionAmountType,1,1,"The total amount for this debit note line, including allowance charges but net of taxes.",
+@currencyID,/DebitNote/cac:DebitNoteLine/cbc:LineExtensionAmount/@currencyID,urn:oasis:names:specification:ubl:schema:xsd:UnqualifiedDataTypes-2,xs:normalizedString,1,1,The currency of the amount.,

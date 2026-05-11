@@ -1,0 +1,85 @@
+xpath,cardinalidad,requerido,formato,valor,aplicabilidad,fuente,nota
+ext:UBLExtensions,1,M,,,general,tabla|normas,Contenedor de extensiones usado para la firma digital
+ext:UBLExtensions/ext:UBLExtension,,,,"",general,ejemplo,Aparece en el XML de ejemplo; la tabla no detalla su cardinalidad UBL
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent,1,M,,,general,tabla|normas,
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature,,M,,,general,normas|ejemplo,Firma digital XMLDSig
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature/@Id,1,M,,,general,tabla|ejemplo,
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature/ds:SignedInfo,1,M,,,general,tabla|ejemplo,
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature/ds:SignedInfo/ds:CanonicalizationMethod/@Algorithm,1,M,,,general,tabla|ejemplo,La seccion 1.3 y el ejemplo final muestran algoritmos distintos
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature/ds:SignedInfo/ds:SignatureMethod/@Algorithm,1,M,,,general,tabla|ejemplo,La seccion 1.3 y el ejemplo final muestran algoritmos distintos
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature/ds:SignedInfo/ds:Reference/@URI,1,M,"","",general,tabla|ejemplo,El ejemplo lo muestra vacio para referir al documento completo
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature/ds:SignedInfo/ds:Reference/ds:Transforms/ds:Transform/@Algorithm,1,M,,http://www.w3.org/2000/09/xmldsig#enveloped-signature,general,tabla|ejemplo,
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature/ds:SignedInfo/ds:Reference/ds:DigestMethod/@Algorithm,1,M,,http://www.w3.org/2000/09/xmldsig#sha1,general,tabla|ejemplo,
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature/ds:SignedInfo/ds:Reference/ds:DigestValue,1,M,,,general,tabla|ejemplo,
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature/ds:SignatureValue,1,M,,,general,tabla|ejemplo,
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature/ds:KeyInfo/ds:X509Data/ds:X509Certificate,1,M,,,general,tabla|ejemplo,
+cbc:UBLVersionID,1,M,,2.0,general,tabla|normas,
+cbc:CustomizationID,1,M,,1.1,general,tabla|normas,
+cbc:ID,1,M,,,general,tabla|normas|ejemplo,Normas de Uso describen RC-YYYYMMDD pero los ejemplos muestran RC-YYYYMMDD-correlativo
+cbc:IssueDate,1,M,yyyy-mm-dd,,general,tabla|normas,La fecha de generacion no puede ser menor a la fecha de emision de los documentos informados
+cbc:ReferenceDate,1,M,yyyy-mm-dd,,general,tabla|normas,Todos los documentos del resumen deben corresponder a la misma fecha de emision
+cbc:Note,,,,"",general,ejemplo,Aparece solo en el ejemplo XML como CONSOLIDADO DE BOLETAS DE VENTA
+cac:Signature,1,M,,,general,tabla|normas,
+cac:Signature/cbc:ID,1,M,,,general,tabla|ejemplo,Identificador de la firma
+cac:Signature/cac:SignatoryParty,1,M,,,general,tabla|ejemplo,
+cac:Signature/cac:SignatoryParty/cac:PartyIdentification,1,M,,,general,tabla|ejemplo,
+cac:Signature/cac:SignatoryParty/cac:PartyIdentification/cbc:ID,1,M,,,general,tabla|ejemplo,Identificacion de la parte firmante
+cac:Signature/cac:SignatoryParty/cac:PartyName,0..1,C,,,general,tabla|ejemplo,
+cac:Signature/cac:SignatoryParty/cac:PartyName/cbc:Name,1,M,,,general,tabla|ejemplo,Obligatorio cuando el bloque PartyName esta presente
+cac:Signature/cac:DigitalSignatureAttachment,1,M,,,general,tabla|ejemplo,
+cac:Signature/cac:DigitalSignatureAttachment/cac:ExternalReference,1,M,,,general,tabla|ejemplo,
+cac:Signature/cac:DigitalSignatureAttachment/cac:ExternalReference/cbc:URI,1,M,,,general,tabla|ejemplo,Referencia a la firma codificada
+cac:AccountingSupplierParty,1,M,,,general,tabla,
+cac:AccountingSupplierParty/cbc:CustomerAssignedAccountID,1,M,n11,,general,tabla|normas,Numero de RUC del emisor
+cac:AccountingSupplierParty/cbc:AdditionalAccountID,1,M,,Catálogo 06,general,tabla|normas,Tipo de documento de identificacion del emisor
+cac:AccountingSupplierParty/cac:Party,1,M,,,general,tabla,
+cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity,1,M,,,general,tabla,
+cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName,1,M,,,general,tabla|normas,Apellidos y nombres o denominacion o razon social del emisor
+sac:SummaryDocumentsLine,1..n,M,,,general,tabla|normas,Cada comprobante se informa en una linea
+sac:SummaryDocumentsLine/cbc:LineID,1,M,,,general,tabla|normas,Numero de orden de la linea
+sac:SummaryDocumentsLine/cbc:DocumentTypeCode,1,M,,Catálogo 01,general,tabla|normas,"Solo se admiten 03 boleta, 07 nota de credito y 08 nota de debito; no se informa NC tipo 10 ni ND tipo 03"
+sac:SummaryDocumentsLine/cbc:ID,1,M,,,general,tabla|normas,Serie y numero correlativo del documento; la serie debe tener 4 caracteres y empezar con B
+sac:SummaryDocumentsLine/cac:AccountingCustomerParty,1,M,,,general,tabla,
+sac:SummaryDocumentsLine/cac:AccountingCustomerParty/cbc:CustomerAssignedAccountID,1,M,,,general,tabla|normas,Si el importe total supera S/ 700.00 se consigna el documento; si es menor y no se cuenta con la informacion debe consignarse guion
+sac:SummaryDocumentsLine/cac:AccountingCustomerParty/cbc:AdditionalAccountID,1,M,,Catálogo 06,general,tabla|normas,Si el importe total supera S/ 700.00 se consigna el tipo de documento; si es menor y no se cuenta con la informacion debe consignarse guion
+sac:SummaryDocumentsLine/cac:BillingReference,0..1,C,,,general,tabla|normas,Aplica a notas vinculadas a boletas o tickets
+sac:SummaryDocumentsLine/cac:BillingReference/cac:InvoiceDocumentReference,1,M,,,general,tabla|normas,Obligatorio cuando BillingReference esta presente
+sac:SummaryDocumentsLine/cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID,1,M,,,general,tabla|normas,Para ticket puede consignarse guion si no se cuenta con la serie
+sac:SummaryDocumentsLine/cac:BillingReference/cac:InvoiceDocumentReference/cbc:DocumentTypeCode,1,M,,"03|12",general,tabla|normas,Tipo de documento modificado
+sac:SummaryDocumentsLine/sac:SUNATPerceptionSummaryDocumentReference,0..1,C,,,percepcion,tabla|normas,Informacion de percepcion
+sac:SummaryDocumentsLine/sac:SUNATPerceptionSummaryDocumentReference/sac:SUNATPerceptionSystemCode,1,M,,Catálogo 22,percepcion,tabla|normas,Obligatorio cuando el bloque de percepcion esta presente
+sac:SummaryDocumentsLine/sac:SUNATPerceptionSummaryDocumentReference/sac:SUNATPerceptionPercent,1,M,,Catálogo 22,percepcion,tabla|normas,Obligatorio cuando el bloque de percepcion esta presente
+sac:SummaryDocumentsLine/sac:SUNATPerceptionSummaryDocumentReference/cbc:TotalInvoiceAmount,1,M,"n(12,2)",,percepcion,normas|ejemplo,Monto de la percepcion
+sac:SummaryDocumentsLine/sac:SUNATPerceptionSummaryDocumentReference/cbc:TotalInvoiceAmount/@currencyID,,M,,,percepcion,normas|ejemplo,Obligatorio al tratarse de un monto
+sac:SummaryDocumentsLine/sac:SUNATPerceptionSummaryDocumentReference/sac:SUNATTotalCashed,1,M,"n(12,2)",,percepcion,normas|ejemplo,Monto total a cobrar incluida la percepcion
+sac:SummaryDocumentsLine/sac:SUNATPerceptionSummaryDocumentReference/sac:SUNATTotalCashed/@currencyID,,M,,,percepcion,normas|ejemplo,Obligatorio al tratarse de un monto
+sac:SummaryDocumentsLine/sac:SUNATPerceptionSummaryDocumentReference/cbc:TaxableAmount,1,M,"n(12,2)",,percepcion,normas|ejemplo,Base imponible de la percepcion
+sac:SummaryDocumentsLine/sac:SUNATPerceptionSummaryDocumentReference/cbc:TaxableAmount/@currencyID,,M,,,percepcion,normas|ejemplo,Obligatorio al tratarse de un monto
+sac:SummaryDocumentsLine/cac:Status,1,M,,,general,tabla,
+sac:SummaryDocumentsLine/cac:Status/cbc:ConditionCode,1,M,,Catálogo 19,general,tabla|normas,1 adicionar; 2 modificar; 3 anulado
+sac:SummaryDocumentsLine/sac:TotalAmount,1,M,"n(12,2)",,general|gratuita,tabla|normas,En operaciones gratuitas debe consignarse 0.00
+sac:SummaryDocumentsLine/sac:TotalAmount/@currencyID,,M,,,general|gratuita,normas|ejemplo,Obligatorio al tratarse de un monto
+sac:SummaryDocumentsLine/sac:BillingPayment,1..n,M,,,general|gratuita,tabla|normas,Se usa para 01 gravadas 02 exoneradas 03 inafectas; la tabla UBL tambien lista 04 exportaciones y 05 gratuitas
+sac:SummaryDocumentsLine/sac:BillingPayment/cbc:PaidAmount,1,M,"n(12,2)",,general,tabla|normas,Total valor de venta para InstructionID 01 02 o 03
+sac:SummaryDocumentsLine/sac:BillingPayment/cbc:PaidAmount,1,M,"n(12,2)",,gratuita,tabla|normas,Total valor de venta de operaciones gratuitas para InstructionID 05
+sac:SummaryDocumentsLine/sac:BillingPayment/cbc:PaidAmount/@currencyID,,M,,,general|gratuita,normas|ejemplo,Obligatorio al tratarse de un monto
+sac:SummaryDocumentsLine/sac:BillingPayment/cbc:InstructionID,1,M,,"01|02|03",general,tabla|normas,01 gravadas; 02 exoneradas; 03 inafectas
+sac:SummaryDocumentsLine/sac:BillingPayment/cbc:InstructionID,1,C,,04,exportacion,tabla,La tabla UBL lista exportaciones como valor separado
+sac:SummaryDocumentsLine/sac:BillingPayment/cbc:InstructionID,1,C,,05,gratuita,tabla|normas,Total valor de venta de operaciones gratuitas
+sac:SummaryDocumentsLine/cac:AllowanceCharge,0..n,C,,,general,tabla|normas,Informacion del importe total de otros cargos del item
+sac:SummaryDocumentsLine/cac:AllowanceCharge/cbc:ChargeIndicator,1,M,,"true",general,tabla|ejemplo,El ejemplo XML muestra indicador true
+sac:SummaryDocumentsLine/cac:AllowanceCharge/cbc:Amount,1,M,"n(12,2)",,general,tabla|normas,Importe total de otros cargos del item
+sac:SummaryDocumentsLine/cac:AllowanceCharge/cbc:Amount/@currencyID,,M,,,general,normas|ejemplo,Obligatorio al tratarse de un monto
+sac:SummaryDocumentsLine/cac:TaxTotal,1..n,M,,,igv|isc|otros_tributos,tabla|normas,Una repeticion por IGV ISC u otros tributos
+sac:SummaryDocumentsLine/cac:TaxTotal/cbc:TaxAmount,1,M,"n(12,2)",,igv,tabla|normas,Total IGV
+sac:SummaryDocumentsLine/cac:TaxTotal/cbc:TaxAmount,1,C,"n(12,2)",,isc,tabla|normas,Total ISC
+sac:SummaryDocumentsLine/cac:TaxTotal/cbc:TaxAmount,1,C,"n(12,2)",,otros_tributos,tabla|normas,Total otros tributos
+sac:SummaryDocumentsLine/cac:TaxTotal/cbc:TaxAmount/@currencyID,,M,,,igv|isc|otros_tributos,normas|ejemplo,Obligatorio al tratarse de un monto
+sac:SummaryDocumentsLine/cac:TaxTotal/cac:TaxSubtotal,1,M,,,igv|isc|otros_tributos,tabla,
+sac:SummaryDocumentsLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount,1,M,"n(12,2)",,igv,tabla|normas,Monto total del IGV
+sac:SummaryDocumentsLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount,1,C,"n(12,2)",,isc,tabla|normas,Monto total del ISC
+sac:SummaryDocumentsLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount,1,C,"n(12,2)",,otros_tributos,tabla|normas,Monto total de otros tributos
+sac:SummaryDocumentsLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/@currencyID,,M,,,igv|isc|otros_tributos,normas|ejemplo,Obligatorio al tratarse de un monto
+sac:SummaryDocumentsLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID,1,M,,Catálogo 05,igv|isc|otros_tributos,tabla|ejemplo,Codigo del tributo
+sac:SummaryDocumentsLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:Name,1,M,,Catálogo 05,igv|isc|otros_tributos,tabla|ejemplo,Nombre del tributo
+sac:SummaryDocumentsLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode,0..1,O,,Catálogo 05,igv|isc|otros_tributos,tabla|ejemplo,Codigo internacional del tributo

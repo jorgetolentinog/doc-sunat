@@ -1,0 +1,151 @@
+ Perfecto, eso ya fija dos decisiones duras:
+
+  - invoice.go sigue siendo 1:1 en nombres y anidación observable.
+  - El builder XML es otro problema separado: puede inyectar metadata/infraestructura fija necesaria para el XML final, pero esos campos no viven en los structs.
+  - La firma queda fuera del builder de invoice y sigue siendo responsabilidad del otro boundary.
+
+  Solo me falta una decisión operativa para que el plan quede cerrrado: cómo usar exactamente testdata durante la implementación y en los E2E.
+
+• Questions 1/1 answered
+  • ¿Cómo deben usarse los XML de `internal/invoice/testdata` en esta primera fase?
+    answer: None of the above
+    note: solo usar como referencia, cada test debe escribir su instancia de invoice asi como lo ahce actualmetne el invoice_test.go
+
+• Proposed Plan
+
+
+  # Remodelado de internal/invoice basado solo en testdata
+
+  ## Resumen
+
+  Se abandona docs/sunat/* como fuente de verdad para factura. La única referencia funcional para esta fase serán los XMLs de internal/invoice/testdata. El trabajo se divide en dos
+  límites claros:
+
+  - invoice.go: modelo observable 1:1 en nombres y anidación, sin metadata técnica ni infraestructura XML.
+  - xml.go: builder XML específico de factura que agrega los bloques técnicos/fijos necesarios para producir el XML final unsigned, excluyendo la firma.
+
+  Los XML de testdata se usan solo como referencia de implementación. No se parsean ni se usan como golden outputs. Cada E2E sigue construyendo su propio invoice.Invoice inline en
+  el test.
+
+  ## Cambios principales
+
+  ### Modelo internal/invoice
+
+  - Recortar invoice.go para que contenga solo la unión de campos realmente visibles en los 3 XMLs actuales de testdata.
+  - Mantener modelado 1:1 en nombres y anidación observable del XML. No renombrar conceptos ni aplanarlos.
+  - Eliminar structs y atributos que no aparecen en ninguno de esos 3 XMLs.
+  - Agregar los que sí faltan y aparecen en esos XMLs, aunque hoy solo existan en un caso. Concretamente, el modelo debe cubrir al menos:
+      - Signature.Note
+      - AccountingSupplierParty.Party.PartyName
+      - AccountingSupplierParty.Party.PartyLegalEntity.RegistrationAddress.ID
+      - AccountingSupplierParty.Party.Contact.Telephone
+      - AccountingSupplierParty.Party.Contact.ElectronicMail
+      - AdditionalDocumentReference.DocumentStatusCode
+      - AdditionalDocumentReference.IssuerParty.PartyIdentification.ID
+      - PrepaidPayment con variantes observadas en fixtures
+      - AllowanceCharge
+  - Mantener la regla de nulabilidad: si un campo no está presente para un caso, en el modelo debe poder ser nil o slice vacío. No asumir “required” en structs por ahora.
+
+  ### Builder internal/invoice/xml.go
+
+  - Reimplementar invoice.XML(doc) sin depender del serializer reflexivo actual para estructura y orden.
+  - Conservar, si conviene, helpers pequeños de reflexión solo para omitir nil y serializar hojas simples; no usar reflexión para decidir orden, presencia de bloques complejos o
+    shape de subárboles.
+  - Construir el XML con orden explícito derivado de los fixtures actuales.
+  - El builder debe ser responsable de:
+      - namespaces
+      - ext:UBLExtensions vacío para firma posterior
+      - cbc:UBLVersionID
+      - cbc:CustomizationID
+      - cbc:InvoiceTypeCode
+      - demás metadata técnica/fija necesaria para que el XML unsigned quede listo para el boundary de firma
+  - El builder no debe depender de validaciones “required” heredadas de guía/XSD. Quitar la validación obligatoria actual de xml.go y reemplazarla por validación mínima estructural
+    solo si evita panic o XML inválido obvio.
+  - Mantener fuera del modelo los datos puramente técnicos de firma e infraestructura, pero emitirlos en el XML cuando sean parte fija del shape final unsigned.
+
+  ### Estrategia por fixtures actuales
+
+  - Factura General...F001-5.xml define el caso base real.
+  - Factura anticipo 1...F001-6.xml no introduce shape distinto relevante respecto al base; se usa para confirmar qué campos permanecen iguales.
+  - Factura anticipo 2...F001-7.xml introduce el shape adicional real que el builder/modelo debe soportar:
+      - AdditionalDocumentReference expandido## Remodelado de internal/invoice basado solo en testdata
+
+  ### Resumen
+
+  Remodelar internal/invoice para que la única fuente de verdad observable sean los XMLs de internal/invoice/testdata, sin usar más XSDs ni guías SUNAT como criterio de modelado.
+  El objetivo es separar con más rigor:
+
+  - invoice.go: modelo 1:1 en nombres y anidación observable, solo con datos funcionales.
+  - xml.go: builder XML dedicado, responsable de completar metadata/infraestructura XML necesaria para emitir el documento final sin firma.
+  - invoice_test.go: E2E donde cada test construye su propia instancia invoice.Invoice inline; testdata se usa solo como referencia manual, no como golden ni como parser input.
+
+  ### Cambios de implementación
+
+  - Rehacer internal/invoice/invoice.go tomando como universo únicamente la unión de shapes visibles en los 3 XML actuales de testdata.
+  - Mantener nombres y anidación 1:1 con los nodos observables usados por esos XMLs; no renombrar, no aplanar, no agrupar por conveniencia.
+  - Eliminar structs, campos y atributos que no aparezcan en ninguno de esos XMLs.
+  - Agregar los campos que sí aparecen en esos XMLs y hoy faltan o están incompletos.
+  - Mantener fuera del modelo todos los elementos de firma y metadata técnica/infraestructura variable.
+  - Permitir en el modelo solo datos funcionales/observables, aunque en el XML final deban aparecer bloques o valores técnicos fijos.
+  - Reimplementar internal/invoice/xml.go como builder explícito por bloques y orden fijo.
+  - No usar reflexión para decidir estructura, orden ni presencia de bloques.
+  - Si se mantiene algo de reflexión, que sea solo como ayuda para omitir nil o serializar hojas triviales; nunca para definir el shape principal.
+  - El builder debe emitir el XML final completo sin firma:
+      - namespaces,
+      - ext:UBLExtensions vacío para posterior firma,
+      - UBLVersionID,
+      - CustomizationID,
+      - InvoiceTypeCode,
+      - demás metadata fija necesaria para que el XML resultante refleje los casos reales.
+  - El builder debe asumir que todo campo ausente en el modelo equivale a nil y por tanto no genera nodo.
+  - Eliminar la validación required actual de XML(...).
+  - XML(...) no debe intentar decidir qué es “realmente obligatorio”; solo debe construir XML desde el modelo recibido y omitir ausentes.
+  - Ajustar el builder a los bloques visibles reales ya detectados en testdata, incluyendo los que hoy no están bien cubiertos.
+    Casos ya evidentes:
+      - Signature visible sin firma embebida real en el modelo.
+      - Signature.Note.
+      - AccountingSupplierParty/Party/PartyName.
+      - RegistrationAddress/ID, AddressTypeCode, CityName, CountrySubentity, District.
+      - Contact/Telephone, Contact/ElectronicMail si siguen presentes en fixtures.
+      - AdditionalDocumentReference/DocumentStatusCode.
+      - AdditionalDocumentReference/IssuerParty/PartyIdentification/ID.
+      - PrepaidPayment con shape distinto al intento anterior.
+      - AllowanceCharge global del XML de anticipo 2.
+  - Resolver el orden de bloques según los XML de referencia reales, no según la lógica actual del builder.
+  - Mantener la responsabilidad de firma fuera de invoice.
+  - invoice.XML(...) sigue devolviendo XML unsigned con SignatureURI y nombres de archivo, para que sunatv2.Issuer.SignXML(...) continúe funcionando después del remodelado.
+
+  ### Cambios en interfaces y tipos
+
+  - invoice.Invoice y sus subtipos cambian de forma importante.
+  - Se permite romper el shape actual de invoice.go si un campo/struct no está respaldado por los XML actuales.
+  - invoice.XML(doc) se mantiene como API pública del paquete, pero cambia internamente:
+      - sin required,
+      - sin builder genérico por reflexión,
+      - con builder explícito basado en casos reales.
+  - No introducir parser desde XML fixture a structs en esta fase.
+  - internal/invoice/testdata no define API ni golden assertions; solo sirve como referencia manual de implementación.
+
+  ### Tests
+  - Cada test debe construir su propio invoice.Invoice inline, sin compartir payload entre tests.
+  - Renombrar/organizar los E2E usando los casos reales reflejados por testdata, no por escenarios SUNAT abstractos.
+      - caso equivalente a Factura anticipo 1...F001-6,
+      - caso equivalente a Factura anticipo 2...F001-7.
+  - Cada test debe seguir escribiendo snapshots unsigned/signed para inspección manual.
+  - Los asserts E2E siguen siendo contra respuesta real de SUNAT (CDR.Code == "0"), no contra igualdad textual con fixture.
+  - Añadir, al menos durante el trabajo, una verificación manual/auxiliar de que el XML generado contiene los bloques diferenciales esperados por caso:
+      - general: shape simple,
+      - anticipo 1: si realmente no introduce shape distinto, no forzar uno artificialmente,
+      - anticipo 2: AdditionalDocumentReference, PrepaidPayment, AllowanceCharge, PrepaidAmount, PayableAmount=0.00, etc.
+
+  ### Supuestos y defaults
+
+  - Los 3 XML actuales de internal/invoice/testdata son la única fuente de verdad de esta fase.
+  - XSDs y guías SUNAT dejan de ser criterio de modelado y de validación de obligatoriedad.
+  - Los tests no leerán ni parsearán esos XML; los desarrolladores los usarán solo como referencia visual/manual.
+  - Si un campo no aparece en ninguno de esos 3 XMLs, se elimina del modelo actual.
+  - Si un bloque aparece solo en 1 XML, igual se modela explícitamente en invoice.go.
+  - Los valores técnicos fijos necesarios para emitir XML válido viven en el builder, no en los structs.
+  - La firma y su material criptográfico siguen fuera del builder de invoice y permanecen en sunatv2.
+
+  

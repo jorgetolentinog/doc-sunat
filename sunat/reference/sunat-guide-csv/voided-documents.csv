@@ -1,0 +1,23 @@
+xpath,cardinalidad,requerido,formato,valor,aplicabilidad,fuente,nota
+ext:UBLExtensions,0..1,M,,,general,anexo|xsd,El anexo exige firma digital y el XSD define este contenedor como opcional
+ext:UBLExtensions/ext:UBLExtension,1..n,M,,,general,xsd,Contenedor inmediato de la firma digital
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent,1,M,,,general,xsd,Contenedor del contenido de la extension
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature,,M,an..3000,,general,anexo,Firma digital segun anexo oficial de Comunicacion de Baja
+cbc:UBLVersionID,0..1,M,an..10,,general,anexo|xsd,El anexo exige el campo pero no publica un valor fijo; el XSD lo define como opcional
+cbc:CustomizationID,1,M,an..10,,general,anexo|xsd,
+cbc:ID,1,M,an..17,,general,anexo|xsd,Formato RA-<Fecha>-#####
+cbc:ReferenceDate,1,M,YYYY-MM-DD,,general,anexo|xsd,Fecha de generacion del documento dado de baja
+cbc:IssueDate,1,M,YYYY-MM-DD,,general,anexo|xsd,Fecha de generacion de la comunicacion
+cac:Signature,0..n,M,an..3000,,general,anexo|xsd,El anexo lista esta ruta junto con ds:Signature como parte de la firma digital
+cac:AccountingSupplierParty,1,M,,,general,xsd,Contenedor de datos del emisor
+cac:AccountingSupplierParty/cbc:CustomerAssignedAccountID,0..1,M,n11,,general,anexo|xsd,Numero de RUC del emisor
+cac:AccountingSupplierParty/cbc:AdditionalAccountID,0..n,M,n1,"6",general,anexo|xsd,Tipo de documento de identidad del emisor segun Catalogo 06 (6 - RUC)
+cac:AccountingSupplierParty/cac:Party,0..1,M,,,general,xsd,Contenedor de la parte emisora exigida por la ruta de RegistrationName
+cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity,0..n,M,,,general,xsd,Contenedor de la razon social del emisor
+cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName,0..1,M,an..100,,general,anexo|xsd,Apellidos y nombres o denominacion o razon social
+sac:VoidedDocumentsLine,1..n,M,,,general,xsd,Cada linea identifica un comprobante dado de baja
+sac:VoidedDocumentsLine/cbc:LineID,1,M,n..5,,general,anexo|xsd,Numero de item
+sac:VoidedDocumentsLine/cbc:DocumentTypeCode,0..1,M,an2,Catálogo 01,general,anexo|xsd,Tipo de documento dado de baja
+sac:VoidedDocumentsLine/sac:DocumentSerialID,1,M,an4,,general,anexo|xsd,Serie del documento dado de baja
+sac:VoidedDocumentsLine/sac:DocumentNumberID,1,M,n..8,,general,anexo|xsd,Numero correlativo del documento dado de baja
+sac:VoidedDocumentsLine/sac:VoidReasonDescription,1,M,an..100,,general,anexo|xsd,Motivo de baja

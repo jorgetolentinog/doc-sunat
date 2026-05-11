@@ -1,0 +1,13 @@
+nombre del elemento,ruta dentro del XML,namespace,tipo,minOccurs,maxOccurs,documentación,restricciones
+VoidedDocuments,/VoidedDocuments,urn:sunat:names:specification:ubl:peru:schema:xsd:VoidedDocuments-1,VoidedDocumentsType,1,1,This element MUST be conveyed as the root element in any instance document based on this Schema expression,
+cbc:CustomizationID,/VoidedDocuments/cbc:CustomizationID,urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2,CustomizationIDType,1,1,Identifies a user-defined customization of UBL for a specific use.,
+cbc:ID,/VoidedDocuments/cbc:ID,urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2,IDType,1,1,An identifier for the Invoice assigned by the Creditor.,
+cbc:ReferenceDate,/VoidedDocuments/cbc:ReferenceDate,urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2,ReferenceDateType,1,1,One calendar day according the Gregorian calendar.,
+cbc:IssueDate,/VoidedDocuments/cbc:IssueDate,urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2,IssueDateType,1,1,The date assigned by the Creditor on which the Invoice was issued.,
+cac:AccountingSupplierParty,/VoidedDocuments/cac:AccountingSupplierParty,urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2,SupplierPartyType,1,1,An association to the Accounting Supplier Party.,
+sac:VoidedDocumentsLine,/VoidedDocuments/sac:VoidedDocumentsLine,urn:sunat:names:specification:ubl:peru:schema:xsd:SunatAggregateComponents-1,VoidedDocumentsLineType,1,,An association to the Accounting Supplier Party.,
+cbc:LineID,/VoidedDocuments/sac:VoidedDocumentsLine/cbc:LineID,urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2,LineIDType,1,1,Identifies the Consolidated Invoice Line.,
+cbc:DocumentTypeCode,/VoidedDocuments/sac:VoidedDocumentsLine/cbc:DocumentTypeCode,urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2,DocumentTypeCodeType,1,1,Code specifying the type of the Invoice.,
+DocumentSerialID,/VoidedDocuments/sac:VoidedDocumentsLine/DocumentSerialID,urn:sunat:names:specification:ubl:peru:schema:xsd:SunatAggregateComponents-1,udt:IdentifierType,1,1,An association to Billing Payment.,
+DocumentNumberID,/VoidedDocuments/sac:VoidedDocumentsLine/DocumentNumberID,urn:sunat:names:specification:ubl:peru:schema:xsd:SunatAggregateComponents-1,udt:IdentifierType,1,1,An association to Billing Payment.,
+VoidReasonDescription,/VoidedDocuments/sac:VoidedDocumentsLine/VoidReasonDescription,urn:sunat:names:specification:ubl:peru:schema:xsd:SunatAggregateComponents-1,udt:TextType,1,1,An association to Void Reason.,

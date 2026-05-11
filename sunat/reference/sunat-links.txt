@@ -1,0 +1,54 @@
+Fuente índice oficial SUNAT:
+https://cpe.sunat.gob.pe/guias-y-manuales
+
+Paquete XSD oficial SUNAT 2.1:
+https://cpe.sunat.gob.pe/sites/default/files/inline-files/Archivos%20XSD%20%281%29.zip
+
+Nota sobre los XSD 2.0:
+- En la página oficial existe un enlace rotulado como `Archivo XSD - 2.0`:
+  https://cpe.sunat.gob.pe/sites/default/files/inline-files/XSL%20-%20UBL%202.0%20%281%29%20%281%29.zip
+- Al 2026-05-10 ese ZIP contiene archivos XSL, no XSD.
+- El paquete oficial `Archivo XSD - 2.1` sí incluye además la carpeta `Archivos XSD/2.0/` con los XSD peruanos usados por `SummaryDocuments` y `VoidedDocuments`.
+
+Documentos soportados hoy por el proyecto
+
+Factura (`Invoice`)
+- XSD oficial: `Archivos XSD/2.1/maindoc/UBL-Invoice-2.1.xsd`
+- Fuente XSD: https://cpe.sunat.gob.pe/sites/default/files/inline-files/Archivos%20XSD%20%281%29.zip
+- Guía SUNAT: https://cpe.sunat.gob.pe/sites/default/files/inline-files/guia%2Bxml%2Bfactura%2Bversion%202-1%2B1%2B0%20%282%29_0%20%282%29.pdf
+- Nota: boleta reutiliza este mismo XSD (`Invoice`).
+
+Boleta (`Invoice`)
+- XSD oficial: `Archivos XSD/2.1/maindoc/UBL-Invoice-2.1.xsd`
+- Fuente XSD: https://cpe.sunat.gob.pe/sites/default/files/inline-files/Archivos%20XSD%20%281%29.zip
+- Guía SUNAT: https://cpe.sunat.gob.pe/sites/default/files/inline-files/guia%2Bxml%2Bboleta%2Bversion%202-1%2B1%2B0_0_0%20%282%29.pdf
+- Nota: SUNAT publica guía separada para boleta, pero el esquema base es el mismo `Invoice` de UBL 2.1.
+
+Nota de crédito de factura (`CreditNote`)
+- XSD oficial: `Archivos XSD/2.1/maindoc/UBL-CreditNote-2.1.xsd`
+- Fuente XSD: https://cpe.sunat.gob.pe/sites/default/files/inline-files/Archivos%20XSD%20%281%29.zip
+- Guía SUNAT: https://cpe.sunat.gob.pe/sites/default/files/inline-files/guia%2Bxml%2Bnota%20de%20cr%C3%A9dito%2Bversion%202-1%2B1%2B0_0_0%20%282%29.pdf
+- Nota: la nota de crédito de boleta reutiliza este mismo XSD (`CreditNote`).
+
+Nota de crédito de boleta (`CreditNote`)
+- XSD oficial: `Archivos XSD/2.1/maindoc/UBL-CreditNote-2.1.xsd`
+- Fuente XSD: https://cpe.sunat.gob.pe/sites/default/files/inline-files/Archivos%20XSD%20%281%29.zip
+- Guía SUNAT: https://cpe.sunat.gob.pe/sites/default/files/inline-files/guia%2Bxml%2Bnota%20de%20cr%C3%A9dito%2Bversion%202-1%2B1%2B0_0_0%20%282%29.pdf
+- Nota: SUNAT publica una sola guía de nota de crédito; el proyecto la separa en `InvoiceCreditNote` y `ReceiptCreditNote` por comportamiento de negocio.
+
+Nota de débito (`DebitNote`)
+- XSD oficial: `Archivos XSD/2.1/maindoc/UBL-DebitNote-2.1.xsd`
+- Fuente XSD: https://cpe.sunat.gob.pe/sites/default/files/inline-files/Archivos%20XSD%20%281%29.zip
+- Guía SUNAT: https://cpe.sunat.gob.pe/sites/default/files/inline-files/guia%2Bxml%2Bnota%20de%20d%C3%A9bito%2Bversion%202-1%2B1%2B0_0_0%20%282%29.pdf
+
+Resumen diario (`SummaryDocuments`)
+- XSD oficial: `Archivos XSD/2.0/maindoc/UBLPE-SummaryDocuments-1.0.xsd`
+- Fuente XSD: https://cpe.sunat.gob.pe/sites/default/files/inline-files/Archivos%20XSD%20%281%29.zip
+- Guía SUNAT: https://cpe.sunat.gob.pe/sites/default/files/inline-files/GUIA_Resumen_de_Boletas_11-01-2018%20%282%29_2_0%20%281%29_0.pdf
+- Nota: en la página oficial existe un enlace `Archivo XSD - 2.0`, pero el ZIP publicado hoy no expone esos XSD; la mejor referencia oficial accesible es el paquete `Archivo XSD - 2.1`, que incluye `Archivos XSD/2.0/`.
+
+Comunicación de baja (`VoidedDocuments`)
+- XSD oficial: `Archivos XSD/2.0/maindoc/UBLPE-VoidedDocuments-1.0.xsd`
+- Fuente XSD: https://cpe.sunat.gob.pe/sites/default/files/inline-files/Archivos%20XSD%20%281%29.zip
+- Referencia oficial adicional: https://cpe.sunat.gob.pe/sites/default/files/inline-files/manual_programador%20%281%29.pdf
+- Nota: la página `Guías y Manuales` no publica hoy una guía PDF específica de `VoidedDocuments`; la mejor referencia oficial accesible para este documento es el XSD del paquete oficial y el `Manual del Programador`, que enumera `VoidedDocuments` como uno de los XML raíz enviados a SUNAT.

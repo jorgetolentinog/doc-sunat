@@ -1,0 +1,160 @@
+xpath,cardinalidad,requerido,formato,valor,aplicabilidad,fuente,nota
+ext:UBLExtensions,0..1,M,,,general,tabla|normas,Contenedor de extensiones UBL usado para la firma digital
+ext:UBLExtensions/ext:UBLExtension,1..n,M,,,general,tabla|normas,
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent,1,M,,,general,tabla|normas,
+ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature,,M,,,general,tabla|normas|ejemplo,Firma digital XMLDSig; la guía no da cardinalidad UBL específica para el nodo ds:Signature
+cbc:UBLVersionID,0..1,M,,"2.1",general,tabla|normas,
+cbc:CustomizationID,0..1,M,,"2.0",general,tabla|normas,
+cbc:ProfileID,0..1,M,an2,Catálogo 51,general,tabla|normas,Código de tipo de operación
+cbc:ProfileID/@schemeName,0..1,M,,SUNAT:Identificador de Tipo de Operación,general,tabla|normas,
+cbc:ProfileID/@schemeAgencyName,0..1,M,,PE:SUNAT,general,tabla|normas,
+cbc:ProfileID/@schemeURI,0..1,M,,urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo17,general,tabla|normas,
+cbc:ID,1,M,F###-NNNNNNNN,,general,tabla|normas,Serie y número del comprobante
+cbc:IssueDate,1,M,yyyy-mm-dd,,general,tabla|normas,
+cbc:IssueTime,0..1,M,hh-mm-ss.0z,,general,tabla|normas,Obligatorio según Normas de Uso
+cbc:DueDate,0..1,O,yyyy-mm-dd,,general,tabla,
+cbc:InvoiceTypeCode,0..1,M,an2,03,general,tabla|normas,Boleta
+cbc:InvoiceTypeCode/@listAgencyName,0..1,M,,PE:SUNAT,general,tabla|normas,
+cbc:InvoiceTypeCode/@listName,0..1,M,,SUNAT:Identificador de Tipo de Documento,general,tabla|normas,
+cbc:InvoiceTypeCode/@listURI,0..1,M,,urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo01,general,tabla|normas,
+cbc:Note,0..n,C,an..100,,general|gratuita|percepcion|amazonia|venta_itinerante|detraccion,tabla|normas,Leyendas reguladas por SUNAT
+cbc:Note/@languageLocaleID,0..1,C,,Catálogo 52,general|gratuita|percepcion|amazonia|venta_itinerante|detraccion,tabla|normas,1000 monto en letras; 1002 transferencia gratuita; 2000 percepción; 2001 amazonía bienes; 2002 amazonía servicios; 2003 amazonía construcción; 2004 agencia de viaje; 2005 venta itinerante; 2006 detracción; 3000 código interno
+cbc:DocumentCurrencyCode,0..1,M,an3,Catálogo 02,general,tabla|normas,
+cbc:DocumentCurrencyCode/@listID,0..1,M,,ISO 4217 Alpha,general,tabla|normas,
+cbc:DocumentCurrencyCode/@listName,0..1,M,,Currency,general,tabla|normas,
+cbc:DocumentCurrencyCode/@listAgencyName,0..1,M,,United Nations Economic Commission for Europe,general,tabla|normas,
+cac:DespatchDocumentReference,0..n,C,,,general,tabla|normas,Guía de remisión relacionada con la operación
+cac:DespatchDocumentReference/cbc:ID,1,M,NNNN-NNNNNNNN/R###-NNNNNNNN,,general,tabla|normas,
+cac:DespatchDocumentReference/cbc:DocumentTypeCode,0..1,M,an2,09,general,tabla|normas,Guía de remisión remitente
+cac:DespatchDocumentReference/cbc:DocumentTypeCode/@listAgencyName,0..1,M,,PE:SUNAT,general,tabla|normas,
+cac:DespatchDocumentReference/cbc:DocumentTypeCode/@listName,0..1,M,,SUNAT:Identificador de guía relacionada,general,tabla|normas,
+cac:DespatchDocumentReference/cbc:DocumentTypeCode/@listURI,0..1,M,,urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo12,general,tabla|normas,La tabla usa catálogo12 en listURI; las Normas de Uso lo atan al Catálogo 01
+cac:AdditionalDocumentReference,0..n,C,,,general,tabla|normas,Otro documento relacionado con la operación
+cac:AdditionalDocumentReference/cbc:ID,1,M,an..30,,general,tabla|normas,
+cac:AdditionalDocumentReference/cbc:DocumentTypeCode,0..1,M,an2,Catálogo 12,general,tabla|normas,03 boleta por anticipos; 04 ticket ENAPU; 05 SCOP; 99 otros
+cac:AdditionalDocumentReference/cbc:DocumentTypeCode/@listAgencyName,0..1,M,,PE:SUNAT,general,tabla|normas,
+cac:AdditionalDocumentReference/cbc:DocumentTypeCode/@listName,0..1,M,,SUNAT:Identificador de documento relacionado,general,tabla|normas,
+cac:AdditionalDocumentReference/cbc:DocumentTypeCode/@listURI,0..1,M,,urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo12,general,tabla|normas,
+cac:Signature,0..n,M,,,general,tabla|normas,Información adicional de la firma
+cac:Signature/cbc:ID,,M,,,general,normas|ejemplo,Identificador de la firma; la guía no da cardinalidad UBL para este hijo
+cac:Signature/cac:SignatoryParty,,M,,,general,normas|ejemplo,Parte firmante asociada al emisor
+cac:Signature/cac:SignatoryParty/cac:PartyIdentification/cbc:ID,,M,n11,,general,normas|ejemplo,RUC de la parte firmante
+cac:Signature/cac:SignatoryParty/cac:PartyName/cbc:Name,,M,an..100,,general,normas|ejemplo,Nombre o razón social de la parte firmante
+cac:Signature/cac:DigitalSignatureAttachment,,M,,,general,normas|ejemplo,
+cac:Signature/cac:DigitalSignatureAttachment/cac:ExternalReference,,M,,,general,normas|ejemplo,
+cac:Signature/cac:DigitalSignatureAttachment/cac:ExternalReference/cbc:URI,,M,,#signatureKG,general,normas|ejemplo,Referencia interna a la firma declarada en ext:UBLExtensions
+cac:AccountingSupplierParty/cac:Party/cac:PartyName/cbc:Name,1..1,C,an..100,,general,tabla|normas,Obligatorio solo si el nombre comercial fue declarado en el RUC
+cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:RegistrationName,0..1,M,an..100,,general,tabla|normas,
+cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID,0..1,M,n11,,general,tabla|normas,
+cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID/@schemeID,0..1,M,an1,6,general,tabla|normas,"Las Normas de Uso dicen que siempre es RUC=6; el ejemplo del PDF muestra schemeID=""1"""
+cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID/@schemeName,0..1,M,,SUNAT:Identificador de Documento de Identidad,general,tabla|normas,
+cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID/@schemeAgencyName,0..1,M,,PE:SUNAT,general,tabla|normas,
+cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID/@schemeURI,0..1,M,,urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo06,general,tabla|normas,
+cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:RegistrationAddress/cbc:AddressTypeCode,0..1,O,n4,,general,tabla|normas,"Código de establecimiento; usar ""0000"" para domicilio fiscal si no puede determinarse el lugar de la venta"
+cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:RegistrationName,0..1,M,an..100,,general|exportacion,tabla|normas,
+cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID,0..1,C,n11,,general|exportacion,tabla|normas,Obligatorio salvo exportación a sujeto no domiciliado
+cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID/@schemeID,0..1,C,an1,Catálogo 06,general|exportacion,tabla|normas,"En exportación usar ""-"""
+cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID/@schemeName,0..1,C,,SUNAT:Identificador de Documento de Identidad,general|exportacion,tabla|normas,
+cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID/@schemeAgencyName,0..1,C,,PE:SUNAT,general|exportacion,tabla|normas,
+cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID/@schemeURI,0..1,C,,urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo06,general|exportacion,tabla|normas,
+cac:Delivery/cac:Shipment/cac:Delivery/cac:DeliveryAddress/cbc:CountrySubentityCode,0..1,O,n6,Catálogo 13,,tabla,Código de ubigeo del punto de llegada
+cac:Delivery/cac:Shipment/cac:Delivery/cac:DeliveryAddress/cac:AddressLine/cbc:Line,1,M,an..100,,,tabla,Dirección completa y detallada del punto de llegada
+cac:PrepaidPayment,0..n,C,,,anticipos,tabla|ejemplo,Anticipos
+cac:PrepaidPayment/cbc:ID,0..1,C,NNNN-NNNNNNNN/F###-NNNNNNNN/NNNNNNNNNNN-NNNN-NNNNNNNN/NNNNNNNNNNN-F###-NNNNNNNN,,anticipos,tabla|normas|ejemplo,Serie y número del comprobante del anticipo
+cac:PrepaidPayment/cbc:ID/@schemeID,0..1,C,n2,Catálogo 12,anticipos,tabla|ejemplo,Código de tipo de documento
+cac:PrepaidPayment/cbc:ID/@schemeName,,C,,SUNAT:Identificador de Documentos Relacionados,anticipos,ejemplo,Atributo mostrado en el ejemplo; la tabla no lo lista
+cac:PrepaidPayment/cbc:ID/@schemeAgencyName,,C,,PE:SUNAT,anticipos,ejemplo,Atributo mostrado en el ejemplo; la tabla no lo lista
+cac:PrepaidPayment/cbc:ID/@schemeURI,,C,,urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo12,anticipos,ejemplo,Atributo mostrado en el ejemplo; la tabla no lo lista
+cac:PrepaidPayment/cbc:PaidAmount,0..1,C,"n(15,2)",,anticipos,tabla|normas,
+cac:PrepaidPayment/cbc:PaidAmount/@currencyID,1,M,an3,Catálogo 02,anticipos,tabla|normas,
+cac:PrepaidPayment/cbc:InstructionID,0..1,C,n11,,anticipos,tabla|normas,RUC del emisor del comprobante de anticipo
+cac:PrepaidPayment/cbc:InstructionID/@schemeID,0..1,C,,6,anticipos,tabla|normas|ejemplo,
+cac:AllowanceCharge,0..n,C,,,general,tabla|normas,Descuentos o cargos globales
+cac:AllowanceCharge/cbc:ChargeIndicator,1,M,,"true"|"false",general,tabla|normas,false para descuentos globales; true para cargos globales
+cac:AllowanceCharge/cbc:AllowanceChargeReasonCode,0..1,C,an..2,Catálogo 53,general,tabla|normas,Para descuento global la norma usa 00
+cac:AllowanceCharge/cbc:MultiplierFactorNumeric,0..1,C,"n(3,5)",Catálogo 53,general,tabla|normas,Porcentaje del cargo o descuento global
+cac:AllowanceCharge/cbc:Amount,1,M,"n(12,2)",,general,tabla|normas,
+cac:AllowanceCharge/cbc:Amount/@currencyID,1,M,an3,Catálogo 02,general,tabla|normas,
+cac:AllowanceCharge/cbc:BaseAmount,1,M,"n(12,2)",,general,tabla|normas,
+cac:AllowanceCharge/cbc:BaseAmount/@currencyID,1,M,an3,Catálogo 02,general,tabla|normas,
+cac:TaxTotal,0..n,M,,,general,tabla|normas,Monto total de impuestos
+cac:TaxTotal/cbc:TaxAmount,1,M,"n(12,2)",,general,tabla|normas,
+cac:TaxTotal/cbc:TaxAmount/@currencyID,1,M,an3,Catálogo 02,general,tabla|normas,
+cac:TaxTotal/cac:TaxSubtotal,0..n,C,,,general|isc|gratuita,tabla|normas,Resumen por tributo u operación
+cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount,0..1,C,,,general|isc|gratuita,tabla|normas,"Monto base de operaciones gravadas, exoneradas, inafectas, gratuitas, ISC u otros tributos"
+cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount/@currencyID,1,M,an3,Catálogo 02,general|isc|gratuita,tabla|normas,Obligatorio cuando se informa el monto base
+cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount,1,M,"n(12,2)",,general|isc|gratuita,tabla|normas,
+cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/@currencyID,1,M,an3,Catálogo 02,general|isc|gratuita,tabla|normas,
+cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID,0..1,C,,Catálogo 05,general|isc|gratuita,tabla|normas,S gravado/ISC/otros; O inafecto; E exonerado; Z gratuito
+cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID/@schemeID,0..1,C,,UN/ECE 5305,general|isc|gratuita,tabla|normas,
+cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID/@schemeName,0..1,C,,Tax Category Identifier,general|isc|gratuita,tabla|normas,
+cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID/@schemeAgencyName,0..1,C,,United Nations Economic Commission for Europe,general|isc|gratuita,tabla|normas,
+cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID,0..1,M,an..3,Catálogo 05,general|isc|gratuita,tabla|normas,1000 IGV; 2000 ISC; 9997 EXONERADO; 9998 INAFECTO; 9996 GRATUITO; 9999 OTROS CONCEPTOS DE PAGO
+cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID/@schemeID,0..1,M,,UN/ECE 5153,general|isc|gratuita,tabla,La tabla usa 5153; algunos ejemplos y normas del PDF muestran 5305
+cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID/@schemeAgencyID,0..1,M,,6,general|isc|gratuita,tabla|normas,
+cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:Name,0..1,M,an..6,Catálogo 05,general|isc|gratuita,tabla|normas,
+cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode,0..1,M,an4,Catálogo 05,general|isc|gratuita,tabla|normas,IGV VAT; ISC EXC; INAFECTO FRE; EXONERADO VAT; GRATUITO FRE; OTROS CONCEPTOS DE PAGO OTH
+cac:LegalMonetaryTotal,1,M,,,general,tabla,
+cac:LegalMonetaryTotal/cbc:LineExtensionAmount,0..1,C,"n(12,2)",,general,tabla|normas,Total valor de venta
+cac:LegalMonetaryTotal/cbc:LineExtensionAmount/@currencyID,1,M,an3,Catálogo 02,general,tabla|normas,
+cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount,0..1,C,"n(12,2)",,general,tabla|normas,Total precio de venta incluido impuestos
+cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount/@currencyID,1,M,an3,Catálogo 02,general,tabla|normas,
+cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount,0..1,C,"n(12,2)",,general,tabla|normas,Sumatoria de descuentos
+cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount/@currencyID,1,M,an3,Catálogo 02,general,tabla|normas,
+cac:LegalMonetaryTotal/cbc:ChargeTotalAmount,0..1,C,"n(12,2)",,general,tabla|normas,Sumatoria de otros cargos
+cac:LegalMonetaryTotal/cbc:ChargeTotalAmount/@currencyID,1,M,an3,Catálogo 02,general,tabla|normas,
+cac:LegalMonetaryTotal/cbc:PrepaidAmount,0..1,C,"n(15,2)",,anticipos,tabla|normas,Monto total de anticipos del comprobante
+cac:LegalMonetaryTotal/cbc:PrepaidAmount/@currencyID,1,M,an3,Catálogo 02,anticipos,tabla|normas,
+cac:LegalMonetaryTotal/cbc:PayableAmount,1,M,"n(12,2)",,general,tabla|normas,"Importe total de la venta, cesión en uso o servicio prestado"
+cac:LegalMonetaryTotal/cbc:PayableAmount/@currencyID,1,M,an3,Catálogo 02,general,tabla|normas,
+cac:InvoiceLine,1..n,M,,,general,tabla|normas,Detalle de ítems
+cac:InvoiceLine/cbc:ID,1,M,n..3,,general,tabla|normas,
+cac:InvoiceLine/cbc:InvoicedQuantity,0..1,M,"n(12,10)",,general|gratuita,tabla|normas,Obligatorio según Normas de Uso; en servicios u operaciones no cuantificables consignar 1
+cac:InvoiceLine/cbc:InvoicedQuantity/@unitCode,0..1,M,an..3,Catálogo 03,general|gratuita,tabla|normas,
+cac:InvoiceLine/cbc:InvoicedQuantity/@unitCodeListID,0..1,M,,UN/ECE rec 20,general|gratuita,tabla|normas,
+cac:InvoiceLine/cbc:InvoicedQuantity/@unitCodeListAgencyName,0..1,M,,United Nations Economic Commission for Europe,general|gratuita,tabla|normas,
+cac:InvoiceLine/cbc:LineExtensionAmount,1,M,"n(12,2)",,general|gratuita,tabla|normas,Valor de venta del ítem
+cac:InvoiceLine/cbc:LineExtensionAmount/@currencyID,1,M,an3,Catálogo 02,general|gratuita,tabla|normas,
+cac:InvoiceLine/cac:PricingReference/cac:AlternativeConditionPrice,0..n,C,,,general|gratuita,tabla|normas,Usar código 01 para precio unitario y 02 para valor referencial en operaciones no onerosas
+cac:InvoiceLine/cac:PricingReference/cac:AlternativeConditionPrice/cbc:PriceAmount,1,M,"n(12,10)",,general|gratuita,tabla|normas,
+cac:InvoiceLine/cac:PricingReference/cac:AlternativeConditionPrice/cbc:PriceAmount/@currencyID,1,M,an3,Catálogo 02,general|gratuita,tabla|normas,
+cac:InvoiceLine/cac:PricingReference/cac:AlternativeConditionPrice/cbc:PriceTypeCode,0..1,M,an2,Catálogo 16,general|gratuita,tabla|normas,01 precio unitario; 02 valor referencial unitario en operaciones no onerosas
+cac:InvoiceLine/cac:PricingReference/cac:AlternativeConditionPrice/cbc:PriceTypeCode/@listName,0..1,M,,SUNAT:Indicador de Tipo de Precio,general|gratuita,tabla|normas,
+cac:InvoiceLine/cac:PricingReference/cac:AlternativeConditionPrice/cbc:PriceTypeCode/@listAgencyName,0..1,M,,PE:SUNAT,general|gratuita,tabla|normas,
+cac:InvoiceLine/cac:PricingReference/cac:AlternativeConditionPrice/cbc:PriceTypeCode/@listURI,0..1,M,,urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo16,general|gratuita,tabla|normas,
+cac:InvoiceLine/cac:AllowanceCharge,0..n,C,,,general,tabla|normas,Descuento o cargo por ítem
+cac:InvoiceLine/cac:AllowanceCharge/cbc:ChargeIndicator,1,M,,"true"|"false",general,tabla|normas,false para descuentos; true para cargos
+cac:InvoiceLine/cac:AllowanceCharge/cbc:Amount,1,M,"n(12,2)",,general,tabla|normas,
+cac:InvoiceLine/cac:AllowanceCharge/cbc:Amount/@currencyID,1,M,an3,Catálogo 02,general,tabla|normas,
+cac:InvoiceLine/cac:TaxTotal,0..n,M,,,general,tabla|normas,Afectación tributaria por ítem
+cac:InvoiceLine/cac:TaxTotal/cbc:TaxAmount,1,M,"n(12,2)",,general,tabla|normas,
+cac:InvoiceLine/cac:TaxTotal/cbc:TaxAmount/@currencyID,1,M,an3,Catálogo 02,general,tabla|normas,
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal,0..n,M,,,general|isc|exportacion,tabla|normas,Subtotal tributario del ítem
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount,1,M,"n(12,2)",,general|isc|exportacion,tabla|normas,
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/@currencyID,1,M,an3,Catálogo 02,general|isc|exportacion,tabla|normas,
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID,0..1,C,,Catálogo 05,general|isc|exportacion,tabla|ejemplo,La tabla lista solo parte de los atributos; los ejemplos completan la serialización
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID/@schemeID,0..1,C,,UN/ECE 5305,general|isc|exportacion,tabla|normas|ejemplo,
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID/@schemeName,,C,,Tax Category Identifier,general|isc|exportacion,normas|ejemplo,Atributo mostrado en normas y ejemplos; la tabla no lo lista en esta sección
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID/@schemeAgencyName,,C,,United Nations Economic Commission for Europe,general|isc|exportacion,normas|ejemplo,Atributo mostrado en normas y ejemplos; la tabla no lo lista en esta sección
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent,0..1,C,"n(3,5)",,general|isc|exportacion,tabla|normas,
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode,0..1,M,an2,Catálogo 07,general|isc|exportacion,tabla|normas,Tipo de afectación del IGV por ítem
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode/@listName,0..1,M,,SUNAT:Codigo de Tipo de Afectación del IGV,general|isc|exportacion,tabla|normas|ejemplo,
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode/@listAgencyName,0..1,M,,PE:SUNAT,general|isc|exportacion,tabla|normas|ejemplo,
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode/@listURI,,M,,urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo07,general|isc|exportacion,tabla|normas|ejemplo,La tabla muestra el atributo pero no deja legible la cardinalidad en la extracción
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TierRange,0..1,C,an2,Catálogo 08,isc,tabla|normas,01 sistema al valor; 02 monto fijo; 03 precio de venta al público
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID,0..1,M,an..3,Catálogo 05,general|isc|exportacion,tabla|normas|ejemplo,1000 IGV; 2000 ISC
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID/@schemeID,0..1,M,,UN/ECE 5153,general|isc|exportacion,tabla|ejemplo,"El PDF es inconsistente: la tabla de línea no muestra este atributo con claridad y algunos ejemplos globales usan 5305"
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID/@schemeAgencyID,0..1,M,,6,general|isc|exportacion,tabla|normas,
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID/@schemeName,,M,,Tax Scheme Identifier,general|isc|exportacion,ejemplo,Atributo mostrado en el ejemplo de la página 15; la tabla no lo lista en esta sección
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:ID/@schemeAgencyName,,M,,United Nations Economic Commission for Europe,general|isc|exportacion,ejemplo,Atributo mostrado en el ejemplo de la página 15; la tabla no lo lista en esta sección
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:Name,0..1,M,an..6,Catálogo 05,general|isc|exportacion,tabla|normas|ejemplo,
+cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode,0..1,M,an4,Catálogo 05,general|isc|exportacion,tabla|normas|ejemplo,
+cac:InvoiceLine/cac:Item,1,C,,,general,tabla,Contenedor del detalle del bien o servicio
+cac:InvoiceLine/cac:Item/cbc:Description,0..n,C,an..250,,general,tabla|normas,Obligatorio salvo que se reemplace por el código de producto de existencia según la condición descrita en Normas de Uso
+cac:InvoiceLine/cac:Item/cac:SellersItemIdentification/cbc:ID,1,C,an..30,,general,tabla|normas,Opcional; pasa a obligatorio si se usa en reemplazo de la descripción detallada
+cac:InvoiceLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode,1,O,n8,,general,tabla|normas,Código UNSPSC del producto
+cac:InvoiceLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listID,0..1,O,,UNSPSC,general,tabla|normas,
+cac:InvoiceLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listAgencyName,0..1,O,,GS1 US,general,tabla|normas,
+cac:InvoiceLine/cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listName,0..1,O,,Item Classification,general,tabla|normas,
+cac:InvoiceLine/cac:Price/cbc:PriceAmount,1,M,"n(12,10)",,general,tabla|normas,Valor unitario del ítem
+cac:InvoiceLine/cac:Price/cbc:PriceAmount/@currencyID,1,M,an3,Catálogo 02,general,tabla|normas|ejemplo,El ejemplo final usa CurrencyID en mayúscula; la guía lo describe como @currencyID
